@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>The 7 Musical Modes — A Colourful Field Guide</title>
+<title>The 7 Musical Modes - A Dynamic Field Guide</title>
 <style>
   :root{
     --bg1:#1b1036; --bg2:#2d1b54; --ink:#f7f4ff; --muted:#cfc7ec;
@@ -24,10 +24,22 @@
     font-size:clamp(30px,5vw,52px); line-height:1.05; margin:0 0 10px;
     background:linear-gradient(90deg,#ffd166,#ef476f,#8338ec,#3a86ff,#06d6a0);
     -webkit-background-clip:text; background-clip:text; color:transparent;
-    font-weight:800; letter-spacing:-.5px;
+    font-weight:800; letter-spacing:0;
   }
   .hero p{margin:0 auto; max-width:680px; color:var(--muted); font-size:clamp(14px,2vw,18px)}
   .hero .keys{font-size:26px; letter-spacing:2px; margin-top:10px; opacity:.9}
+
+  .tonic-control{margin:18px auto 0; display:flex; flex-direction:column; align-items:center; gap:10px}
+  .control-label{font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted)}
+  .tonic-buttons{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; max-width:740px}
+  .tonic-option{
+    min-width:50px; min-height:42px; border:1.5px solid rgba(255,255,255,.38);
+    border-radius:8px; padding:8px 11px; background:rgba(255,255,255,.12);
+    color:var(--ink); font:inherit; font-size:14px; font-weight:800; cursor:pointer;
+    box-shadow:0 8px 18px rgba(0,0,0,.16); transition:transform .16s ease, background .16s ease, color .16s ease;
+  }
+  .tonic-option:hover,.tonic-option:focus-visible{background:rgba(255,255,255,.22); transform:translateY(-1px); outline:2px solid rgba(255,255,255,.45); outline-offset:2px}
+  .tonic-option.is-active{background:#fff; color:#25173f; border-color:#fff}
 
   .grid{
     max-width:1180px; margin:0 auto; display:grid; gap:22px;
@@ -43,11 +55,6 @@
   .band .emoji{font-size:54px; line-height:1; filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
   .band h2{margin:8px 0 2px; font-size:26px; font-weight:800}
   .band .charname{font-size:14px; font-weight:700; opacity:.95; text-transform:uppercase; letter-spacing:1px}
-  .band .tonic{
-    position:absolute; top:16px; right:18px; background:#ffffff2e;
-    border:1.5px solid #ffffff70; border-radius:999px; padding:6px 12px;
-    font-weight:800; font-size:14px; backdrop-filter:blur(2px);
-  }
   .body{padding:16px 20px 20px; display:flex; flex-direction:column; gap:14px}
   .mood{font-style:italic; font-size:15px; color:#3a3350; margin:0}
   .formula{font-size:13px; font-weight:700; color:#6b5e8c}
@@ -91,8 +98,12 @@
 
 <header class="hero">
   <h1>The 7 Musical Modes</h1>
-  <p>Seven scales, seven personalities. These are the “white-key” modes of the C major scale — same seven notes, but each starts in a different place, and that one change completely shifts the mood. Meet the characters who live in each one.</p>
-  <div class="keys">🎹 C · D · E · F · G · A · B 🎹</div>
+  <p>Seven scales, seven personalities. Start with every mode on C, then move the tonic and watch each character keep its shape in a new key.</p>
+  <div class="keys">C · D · E · F · G · A · B</div>
+  <div class="tonic-control" aria-label="Choose home note">
+    <div class="control-label" id="tonic-label">Home note</div>
+    <div class="tonic-buttons" role="group" aria-labelledby="tonic-label"></div>
+  </div>
 </header>
 
 <main class="grid">
@@ -100,19 +111,16 @@
   <!-- IONIAN -->
   <section class="card ionian">
     <div class="band">
-      <span class="tonic">Tonic: C</span>
       <div class="emoji">☀️</div>
       <div class="charname">Sunny the Optimist</div>
       <h2>Ionian</h2>
     </div>
     <div class="body">
       <p class="mood">“Everything’s going to be wonderful!” — bright, cheerful and totally at home. This is plain old <b>major</b>.</p>
-      <div class="formula">Feel: the happy default · all natural notes</div>
+      <div class="formula" data-formula="ionian"></div>
       <div>
         <p class="label">Notes</p>
-        <div class="notes">
-          <span class="note root">C</span><span class="note">D</span><span class="note">E</span><span class="note">F</span><span class="note">G</span><span class="note">A</span><span class="note">B</span>
-        </div>
+        <div class="notes" data-mode="ionian"></div>
       </div>
       <div>
         <p class="label">Songs that live here</p>
@@ -128,19 +136,16 @@
   <!-- DORIAN -->
   <section class="card dorian">
     <div class="band">
-      <span class="tonic">Tonic: D</span>
       <div class="emoji">😎</div>
       <div class="charname">The Cool Cat</div>
       <h2>Dorian</h2>
     </div>
     <div class="body">
       <p class="mood">Minor, but make it smooth. Thoughtful and hopeful — sad with a little wink. That raised 6th keeps it from getting gloomy.</p>
-      <div class="formula">Feel: jazzy &amp; soulful · minor with a bright 6th (B)</div>
+      <div class="formula" data-formula="dorian"></div>
       <div>
         <p class="label">Notes</p>
-        <div class="notes">
-          <span class="note root">D</span><span class="note">E</span><span class="note">F</span><span class="note">G</span><span class="note">A</span><span class="note">B</span><span class="note">C</span>
-        </div>
+        <div class="notes" data-mode="dorian"></div>
       </div>
       <div>
         <p class="label">Songs that live here</p>
@@ -156,19 +161,16 @@
   <!-- PHRYGIAN -->
   <section class="card phrygian">
     <div class="band">
-      <span class="tonic">Tonic: E</span>
       <div class="emoji">💃</div>
       <div class="charname">La Llama Flamenca</div>
       <h2>Phrygian</h2>
     </div>
     <div class="body">
-      <p class="mood">Fiery, dramatic and a touch dangerous. That flat 2nd (F right next to E) gives it a dark, Spanish, edge-of-your-seat tension.</p>
-      <div class="formula">Feel: exotic &amp; intense · minor with a flat 2nd (F)</div>
+      <p class="mood">Fiery, dramatic and a touch dangerous. That flat 2nd gives it a dark, Spanish, edge-of-your-seat tension.</p>
+      <div class="formula" data-formula="phrygian"></div>
       <div>
         <p class="label">Notes</p>
-        <div class="notes">
-          <span class="note root">E</span><span class="note">F</span><span class="note">G</span><span class="note">A</span><span class="note">B</span><span class="note">C</span><span class="note">D</span>
-        </div>
+        <div class="notes" data-mode="phrygian"></div>
       </div>
       <div>
         <p class="label">Songs that live here</p>
@@ -184,19 +186,16 @@
   <!-- LYDIAN -->
   <section class="card lydian">
     <div class="band">
-      <span class="tonic">Tonic: F</span>
       <div class="emoji">🌙</div>
       <div class="charname">Stardust the Dreamer</div>
       <h2>Lydian</h2>
     </div>
     <div class="body">
-      <p class="mood">Floating, magical and wide-eyed with wonder. The raised 4th (B) makes everything shimmer — pure fairy-tale and starlight.</p>
-      <div class="formula">Feel: dreamy &amp; floating · major with a sharp 4th (B)</div>
+      <p class="mood">Floating, magical and wide-eyed with wonder. The raised 4th makes everything shimmer — pure fairy-tale and starlight.</p>
+      <div class="formula" data-formula="lydian"></div>
       <div>
         <p class="label">Notes</p>
-        <div class="notes">
-          <span class="note root">F</span><span class="note">G</span><span class="note">A</span><span class="note">B</span><span class="note">C</span><span class="note">D</span><span class="note">E</span>
-        </div>
+        <div class="notes" data-mode="lydian"></div>
       </div>
       <div>
         <p class="label">Songs that live here</p>
@@ -212,19 +211,16 @@
   <!-- MIXOLYDIAN -->
   <section class="card mixolydian">
     <div class="band">
-      <span class="tonic">Tonic: G</span>
       <div class="emoji">🤠</div>
       <div class="charname">Rusty the Rocker</div>
       <h2>Mixolydian</h2>
     </div>
     <div class="body">
-      <p class="mood">Major with its boots off and a beer in hand. Bluesy, swaggering and fun — that flat 7th (F) is the rock-and-roll secret sauce.</p>
-      <div class="formula">Feel: bluesy &amp; rockin’ · major with a flat 7th (F)</div>
+      <p class="mood">Major with its boots off and a beer in hand. Bluesy, swaggering and fun — that flat 7th is the rock-and-roll secret sauce.</p>
+      <div class="formula" data-formula="mixolydian"></div>
       <div>
         <p class="label">Notes</p>
-        <div class="notes">
-          <span class="note root">G</span><span class="note">A</span><span class="note">B</span><span class="note">C</span><span class="note">D</span><span class="note">E</span><span class="note">F</span>
-        </div>
+        <div class="notes" data-mode="mixolydian"></div>
       </div>
       <div>
         <p class="label">Songs that live here</p>
@@ -240,19 +236,16 @@
   <!-- AEOLIAN -->
   <section class="card aeolian">
     <div class="band">
-      <span class="tonic">Tonic: A</span>
       <div class="emoji">🌧️</div>
       <div class="charname">Bluesy Moon the Poet</div>
       <h2>Aeolian</h2>
     </div>
     <div class="body">
       <p class="mood">Wistful, moody and writing in a journal by the window. This is the classic <b>natural minor</b> — the sound of heartfelt sadness.</p>
-      <div class="formula">Feel: sad &amp; soulful · the natural minor scale</div>
+      <div class="formula" data-formula="aeolian"></div>
       <div>
         <p class="label">Notes</p>
-        <div class="notes">
-          <span class="note root">A</span><span class="note">B</span><span class="note">C</span><span class="note">D</span><span class="note">E</span><span class="note">F</span><span class="note">G</span>
-        </div>
+        <div class="notes" data-mode="aeolian"></div>
       </div>
       <div>
         <p class="label">Songs that live here</p>
@@ -268,19 +261,16 @@
   <!-- LOCRIAN -->
   <section class="card locrian">
     <div class="band">
-      <span class="tonic">Tonic: B</span>
       <div class="emoji">👽</div>
       <div class="charname">Wobble the Glitch</div>
       <h2>Locrian</h2>
     </div>
     <div class="body">
       <p class="mood">The misfit who never quite settles. With both a flat 2nd <em>and</em> a flat 5th, its “home” chord is unstable — restless, eerie and rarely seen in the wild.</p>
-      <div class="formula">Feel: unstable &amp; eerie · flat 2nd (C) and flat 5th (F)</div>
+      <div class="formula" data-formula="locrian"></div>
       <div>
         <p class="label">Notes</p>
-        <div class="notes">
-          <span class="note root">B</span><span class="note">C</span><span class="note">D</span><span class="note">E</span><span class="note">F</span><span class="note">G</span><span class="note">A</span>
-        </div>
+        <div class="notes" data-mode="locrian"></div>
       </div>
       <div>
         <p class="label">Songs that live here</p>
@@ -296,7 +286,7 @@
 </main>
 
 <footer>
-  <div>✨ Same seven notes, seven totally different vibes. The <b>white circle</b> marks the “home” note (tonic) that gives each mode its character.</div>
+  <div>Same home note, seven totally different interval recipes. The <b>white circle</b> marks the chosen home note in every mode.</div>
   <div class="leg">
     <span><span class="dot" style="background:#fb8500"></span>Ionian</span>
     <span><span class="dot" style="background:#0a7e8c"></span>Dorian</span>
@@ -307,6 +297,127 @@
     <span><span class="dot" style="background:#3a4a36"></span>Locrian</span>
   </div>
 </footer>
+
+<script>
+  const tonicOptions = [
+    {label:"C", letter:"C", semitone:0},
+    {label:"C#", letter:"C", semitone:1},
+    {label:"Db", letter:"D", semitone:1},
+    {label:"D", letter:"D", semitone:2},
+    {label:"D#", letter:"D", semitone:3},
+    {label:"Eb", letter:"E", semitone:3},
+    {label:"E", letter:"E", semitone:4},
+    {label:"F", letter:"F", semitone:5},
+    {label:"F#", letter:"F", semitone:6},
+    {label:"Gb", letter:"G", semitone:6},
+    {label:"G", letter:"G", semitone:7},
+    {label:"G#", letter:"G", semitone:8},
+    {label:"Ab", letter:"A", semitone:8},
+    {label:"A", letter:"A", semitone:9},
+    {label:"A#", letter:"A", semitone:10},
+    {label:"Bb", letter:"B", semitone:10},
+    {label:"B", letter:"B", semitone:11}
+  ];
+
+  const modeIntervals = {
+    ionian:[0,2,4,5,7,9,11],
+    dorian:[0,2,3,5,7,9,10],
+    phrygian:[0,1,3,5,7,8,10],
+    lydian:[0,2,4,6,7,9,11],
+    mixolydian:[0,2,4,5,7,9,10],
+    aeolian:[0,2,3,5,7,8,10],
+    locrian:[0,1,3,5,6,8,10]
+  };
+
+  const formulaText = {
+    ionian:(notes) => `Feel: the happy default · major scale pattern (${notes[0]} major)`,
+    dorian:(notes) => `Feel: jazzy & soulful · minor with a bright 6th (${notes[5]})`,
+    phrygian:(notes) => `Feel: exotic & intense · minor with a flat 2nd (${notes[1]})`,
+    lydian:(notes) => `Feel: dreamy & floating · major with a sharp 4th (${notes[3]})`,
+    mixolydian:(notes) => `Feel: bluesy & rockin' · major with a flat 7th (${notes[6]})`,
+    aeolian:(notes) => `Feel: sad & soulful · natural minor scale pattern (${notes[0]} minor)`,
+    locrian:(notes) => `Feel: unstable & eerie · flat 2nd (${notes[1]}) and flat 5th (${notes[4]})`
+  };
+
+  const naturalSemitones = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  const noteLetters = ["C","D","E","F","G","A","B"];
+  const tonicButtons = document.querySelector(".tonic-buttons");
+  const keyStrip = document.querySelector(".keys");
+
+  function getDegreeLetter(tonicLetter, degreeIndex){
+    const tonicLetterIndex = noteLetters.indexOf(tonicLetter);
+    return noteLetters[(tonicLetterIndex + degreeIndex) % noteLetters.length];
+  }
+
+  function getAccidental(targetSemitone, naturalSemitone){
+    let accidentalDistance = (targetSemitone - naturalSemitone + 12) % 12;
+
+    if(accidentalDistance > 6){
+      accidentalDistance -= 12;
+    }
+
+    if(accidentalDistance > 0){
+      return "#".repeat(accidentalDistance);
+    }
+
+    if(accidentalDistance < 0){
+      return "b".repeat(Math.abs(accidentalDistance));
+    }
+
+    return "";
+  }
+
+  function getNoteName(tonic, interval, degreeIndex){
+    const degreeLetter = getDegreeLetter(tonic.letter, degreeIndex);
+    const targetSemitone = (tonic.semitone + interval) % 12;
+    return `${degreeLetter}${getAccidental(targetSemitone, naturalSemitones[degreeLetter])}`;
+  }
+
+  function getScaleNotes(modeName, tonic){
+    return modeIntervals[modeName].map((interval, degreeIndex) => getNoteName(tonic, interval, degreeIndex));
+  }
+
+  function renderScale(modeName, tonic){
+    const noteContainer = document.querySelector(`[data-mode="${modeName}"]`);
+    const formulaContainer = document.querySelector(`[data-formula="${modeName}"]`);
+    const scaleNotes = getScaleNotes(modeName, tonic);
+    const noteFragment = document.createDocumentFragment();
+
+    scaleNotes.forEach((noteName, degreeIndex) => {
+      const noteChip = document.createElement("span");
+      noteChip.className = degreeIndex === 0 ? "note root" : "note";
+      noteChip.textContent = noteName;
+      noteFragment.append(noteChip);
+    });
+
+    noteContainer.replaceChildren(noteFragment);
+    formulaContainer.textContent = formulaText[modeName](scaleNotes);
+  }
+
+  function renderAllScales(tonic){
+    Object.keys(modeIntervals).forEach((modeName) => renderScale(modeName, tonic));
+    keyStrip.textContent = getScaleNotes("ionian", tonic).join(" · ");
+
+    document.querySelectorAll(".tonic-option").forEach((button) => {
+      const isActive = button.dataset.tonic === tonic.label;
+      button.classList.toggle("is-active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
+  tonicOptions.forEach((tonic) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "tonic-option";
+    button.dataset.tonic = tonic.label;
+    button.textContent = tonic.label;
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => renderAllScales(tonic));
+    tonicButtons.append(button);
+  });
+
+  renderAllScales(tonicOptions[0]);
+</script>
 
 </body>
 </html>
