@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+<html lang="en-GB" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The 7 Musical Modes — A Colourful Field Guide</title>
+<style>
+  :root{
+    --bg1:#1b1036; --bg2:#2d1b54; --ink:#f7f4ff; --muted:#cfc7ec;
+    --card-ink:#1d1430; --pill:#ffffffcc; --shadow:0 18px 40px rgba(0,0,0,.35);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink);
+    background:radial-gradient(1200px 800px at 15% -10%, #43286e 0%, transparent 60%),
+               radial-gradient(1000px 700px at 110% 10%, #7b2d6b 0%, transparent 55%),
+               linear-gradient(160deg,var(--bg1),var(--bg2));
+    min-height:100vh; padding:32px 20px 56px;
+  }
+  header.hero{max-width:1080px; margin:0 auto 28px; text-align:center}
+  .hero h1{
+    font-size:clamp(30px,5vw,52px); line-height:1.05; margin:0 0 10px;
+    background:linear-gradient(90deg,#ffd166,#ef476f,#8338ec,#3a86ff,#06d6a0);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    font-weight:800; letter-spacing:-.5px;
+  }
+  .hero p{margin:0 auto; max-width:680px; color:var(--muted); font-size:clamp(14px,2vw,18px)}
+  .hero .keys{font-size:26px; letter-spacing:2px; margin-top:10px; opacity:.9}
+
+  .grid{
+    max-width:1180px; margin:0 auto; display:grid; gap:22px;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  }
+  .card{
+    border-radius:22px; padding:0; overflow:hidden; color:var(--card-ink);
+    background:#fff; box-shadow:var(--shadow); position:relative;
+    display:flex; flex-direction:column;
+    border:3px solid rgba(255,255,255,.6);
+  }
+  .band{padding:18px 20px 14px; color:#fff; position:relative}
+  .band .emoji{font-size:54px; line-height:1; filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+  .band h2{margin:8px 0 2px; font-size:26px; font-weight:800}
+  .band .charname{font-size:14px; font-weight:700; opacity:.95; text-transform:uppercase; letter-spacing:1px}
+  .band .tonic{
+    position:absolute; top:16px; right:18px; background:#ffffff2e;
+    border:1.5px solid #ffffff70; border-radius:999px; padding:6px 12px;
+    font-weight:800; font-size:14px; backdrop-filter:blur(2px);
+  }
+  .body{padding:16px 20px 20px; display:flex; flex-direction:column; gap:14px}
+  .mood{font-style:italic; font-size:15px; color:#3a3350; margin:0}
+  .formula{font-size:13px; font-weight:700; color:#6b5e8c}
+
+  .label{font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#8a7fb0; margin:0 0 6px}
+  .notes{display:flex; flex-wrap:wrap; gap:7px}
+  .note{
+    min-width:34px; text-align:center; padding:7px 9px; border-radius:11px;
+    font-weight:800; font-size:14px; color:#fff;
+  }
+  .note.root{outline:3px solid #ffffff; outline-offset:1px; box-shadow:0 0 0 2px rgba(0,0,0,.12)}
+
+  .songs{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px}
+  .songs li{display:flex; gap:8px; align-items:baseline; font-size:14px; color:#2c2640}
+  .songs li b{font-weight:700}
+  .songs li span{color:#7a7095; font-size:12.5px}
+  .note-tip{font-size:11px}
+
+  footer{max-width:1080px; margin:34px auto 0; text-align:center; color:var(--muted); font-size:13.5px; line-height:1.6}
+  footer .leg{display:inline-flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; margin-top:10px}
+  footer .leg span{display:inline-flex; align-items:center; gap:6px}
+  footer .dot{width:12px; height:12px; border-radius:50%}
+
+  /* Per-mode colours */
+  .ionian .band{background:linear-gradient(135deg,#ffb703,#fb8500)} .ionian .note{background:#fb8500} .ionian{border-color:#ffd58a}
+  .dorian .band{background:linear-gradient(135deg,#0fb9b1,#0a7e8c)} .dorian .note{background:#0a7e8c} .dorian{border-color:#8fe3df}
+  .phrygian .band{background:linear-gradient(135deg,#e5383b,#9d0208)} .phrygian .note{background:#9d0208} .phrygian{border-color:#f3a3a4}
+  .lydian .band{background:linear-gradient(135deg,#9b5de5,#6930c3)} .lydian .note{background:#6930c3} .lydian{border-color:#d3b9f5}
+  .mixolydian .band{background:linear-gradient(135deg,#ff7b00,#c1121f)} .mixolydian .note{background:#c1121f} .mixolydian{border-color:#ffc08a}
+  .aeolian .band{background:linear-gradient(135deg,#4361ee,#3a0ca3)} .aeolian .note{background:#3a0ca3} .aeolian{border-color:#a9b6f7}
+  .locrian .band{background:linear-gradient(135deg,#5f6c5b,#2f3e2c)} .locrian .note{background:#3a4a36} .locrian{border-color:#aebaa9}
+
+  @media (prefers-color-scheme: dark){
+    :root{--bg1:#140b29; --bg2:#221541}
+    .card{background:#fbfaff}
+  }
+  @media print{ body{background:#fff} .card{box-shadow:none} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>The 7 Musical Modes</h1>
+  <p>Seven scales, seven personalities. These are the “white-key” modes of the C major scale — same seven notes, but each starts in a different place, and that one change completely shifts the mood. Meet the characters who live in each one.</p>
+  <div class="keys">🎹 C · D · E · F · G · A · B 🎹</div>
+</header>
+
+<main class="grid">
+
+  <!-- IONIAN -->
+  <section class="card ionian">
+    <div class="band">
+      <span class="tonic">Tonic: C</span>
+      <div class="emoji">☀️</div>
+      <div class="charname">Sunny the Optimist</div>
+      <h2>Ionian</h2>
+    </div>
+    <div class="body">
+      <p class="mood">“Everything’s going to be wonderful!” — bright, cheerful and totally at home. This is plain old <b>major</b>.</p>
+      <div class="formula">Feel: the happy default · all natural notes</div>
+      <div>
+        <p class="label">Notes</p>
+        <div class="notes">
+          <span class="note root">C</span><span class="note">D</span><span class="note">E</span><span class="note">F</span><span class="note">G</span><span class="note">A</span><span class="note">B</span>
+        </div>
+      </div>
+      <div>
+        <p class="label">Songs that live here</p>
+        <ul class="songs">
+          <li><b>Let It Be</b> <span>— The Beatles</span></li>
+          <li><b>Twinkle Twinkle Little Star</b> <span>— trad.</span></li>
+          <li><b>Ode to Joy</b> <span>— Beethoven</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DORIAN -->
+  <section class="card dorian">
+    <div class="band">
+      <span class="tonic">Tonic: D</span>
+      <div class="emoji">😎</div>
+      <div class="charname">The Cool Cat</div>
+      <h2>Dorian</h2>
+    </div>
+    <div class="body">
+      <p class="mood">Minor, but make it smooth. Thoughtful and hopeful — sad with a little wink. That raised 6th keeps it from getting gloomy.</p>
+      <div class="formula">Feel: jazzy &amp; soulful · minor with a bright 6th (B)</div>
+      <div>
+        <p class="label">Notes</p>
+        <div class="notes">
+          <span class="note root">D</span><span class="note">E</span><span class="note">F</span><span class="note">G</span><span class="note">A</span><span class="note">B</span><span class="note">C</span>
+        </div>
+      </div>
+      <div>
+        <p class="label">Songs that live here</p>
+        <ul class="songs">
+          <li><b>So What</b> <span>— Miles Davis</span></li>
+          <li><b>Scarborough Fair</b> <span>— trad.</span></li>
+          <li><b>Eleanor Rigby</b> <span>— The Beatles</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHRYGIAN -->
+  <section class="card phrygian">
+    <div class="band">
+      <span class="tonic">Tonic: E</span>
+      <div class="emoji">💃</div>
+      <div class="charname">La Llama Flamenca</div>
+      <h2>Phrygian</h2>
+    </div>
+    <div class="body">
+      <p class="mood">Fiery, dramatic and a touch dangerous. That flat 2nd (F right next to E) gives it a dark, Spanish, edge-of-your-seat tension.</p>
+      <div class="formula">Feel: exotic &amp; intense · minor with a flat 2nd (F)</div>
+      <div>
+        <p class="label">Notes</p>
+        <div class="notes">
+          <span class="note root">E</span><span class="note">F</span><span class="note">G</span><span class="note">A</span><span class="note">B</span><span class="note">C</span><span class="note">D</span>
+        </div>
+      </div>
+      <div>
+        <p class="label">Songs that live here</p>
+        <ul class="songs">
+          <li><b>Flamenco</b> <span>— Spanish guitar tradition</span></li>
+          <li><b>Wherever I May Roam</b> <span>— Metallica</span></li>
+          <li><b>White Rabbit</b> <span>— Jefferson Airplane</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LYDIAN -->
+  <section class="card lydian">
+    <div class="band">
+      <span class="tonic">Tonic: F</span>
+      <div class="emoji">🌙</div>
+      <div class="charname">Stardust the Dreamer</div>
+      <h2>Lydian</h2>
+    </div>
+    <div class="body">
+      <p class="mood">Floating, magical and wide-eyed with wonder. The raised 4th (B) makes everything shimmer — pure fairy-tale and starlight.</p>
+      <div class="formula">Feel: dreamy &amp; floating · major with a sharp 4th (B)</div>
+      <div>
+        <p class="label">Notes</p>
+        <div class="notes">
+          <span class="note root">F</span><span class="note">G</span><span class="note">A</span><span class="note">B</span><span class="note">C</span><span class="note">D</span><span class="note">E</span>
+        </div>
+      </div>
+      <div>
+        <p class="label">Songs that live here</p>
+        <ul class="songs">
+          <li><b>The Simpsons Theme</b> <span>— Danny Elfman</span></li>
+          <li><b>Flying in a Blue Dream</b> <span>— Joe Satriani</span></li>
+          <li><b>Man on the Moon</b> <span>— R.E.M. (chorus)</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- MIXOLYDIAN -->
+  <section class="card mixolydian">
+    <div class="band">
+      <span class="tonic">Tonic: G</span>
+      <div class="emoji">🤠</div>
+      <div class="charname">Rusty the Rocker</div>
+      <h2>Mixolydian</h2>
+    </div>
+    <div class="body">
+      <p class="mood">Major with its boots off and a beer in hand. Bluesy, swaggering and fun — that flat 7th (F) is the rock-and-roll secret sauce.</p>
+      <div class="formula">Feel: bluesy &amp; rockin’ · major with a flat 7th (F)</div>
+      <div>
+        <p class="label">Notes</p>
+        <div class="notes">
+          <span class="note root">G</span><span class="note">A</span><span class="note">B</span><span class="note">C</span><span class="note">D</span><span class="note">E</span><span class="note">F</span>
+        </div>
+      </div>
+      <div>
+        <p class="label">Songs that live here</p>
+        <ul class="songs">
+          <li><b>Sweet Home Alabama</b> <span>— Lynyrd Skynyrd</span></li>
+          <li><b>Norwegian Wood</b> <span>— The Beatles</span></li>
+          <li><b>Royals</b> <span>— Lorde</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- AEOLIAN -->
+  <section class="card aeolian">
+    <div class="band">
+      <span class="tonic">Tonic: A</span>
+      <div class="emoji">🌧️</div>
+      <div class="charname">Bluesy Moon the Poet</div>
+      <h2>Aeolian</h2>
+    </div>
+    <div class="body">
+      <p class="mood">Wistful, moody and writing in a journal by the window. This is the classic <b>natural minor</b> — the sound of heartfelt sadness.</p>
+      <div class="formula">Feel: sad &amp; soulful · the natural minor scale</div>
+      <div>
+        <p class="label">Notes</p>
+        <div class="notes">
+          <span class="note root">A</span><span class="note">B</span><span class="note">C</span><span class="note">D</span><span class="note">E</span><span class="note">F</span><span class="note">G</span>
+        </div>
+      </div>
+      <div>
+        <p class="label">Songs that live here</p>
+        <ul class="songs">
+          <li><b>Stairway to Heaven</b> <span>— Led Zeppelin</span></li>
+          <li><b>Losing My Religion</b> <span>— R.E.M.</span></li>
+          <li><b>All Along the Watchtower</b> <span>— Bob Dylan</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCRIAN -->
+  <section class="card locrian">
+    <div class="band">
+      <span class="tonic">Tonic: B</span>
+      <div class="emoji">👽</div>
+      <div class="charname">Wobble the Glitch</div>
+      <h2>Locrian</h2>
+    </div>
+    <div class="body">
+      <p class="mood">The misfit who never quite settles. With both a flat 2nd <em>and</em> a flat 5th, its “home” chord is unstable — restless, eerie and rarely seen in the wild.</p>
+      <div class="formula">Feel: unstable &amp; eerie · flat 2nd (C) and flat 5th (F)</div>
+      <div>
+        <p class="label">Notes</p>
+        <div class="notes">
+          <span class="note root">B</span><span class="note">C</span><span class="note">D</span><span class="note">E</span><span class="note">F</span><span class="note">G</span><span class="note">A</span>
+        </div>
+      </div>
+      <div>
+        <p class="label">Songs that live here</p>
+        <ul class="songs">
+          <li><b>Army of Me</b> <span>— Björk (often cited)</span></li>
+          <li><b>Dust to Dust</b> <span>— metal &amp; tension riffs</span></li>
+          <li><span class="note-tip">Mostly used in short bursts — full Locrian songs are famously rare!</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div>✨ Same seven notes, seven totally different vibes. The <b>white circle</b> marks the “home” note (tonic) that gives each mode its character.</div>
+  <div class="leg">
+    <span><span class="dot" style="background:#fb8500"></span>Ionian</span>
+    <span><span class="dot" style="background:#0a7e8c"></span>Dorian</span>
+    <span><span class="dot" style="background:#9d0208"></span>Phrygian</span>
+    <span><span class="dot" style="background:#6930c3"></span>Lydian</span>
+    <span><span class="dot" style="background:#c1121f"></span>Mixolydian</span>
+    <span><span class="dot" style="background:#3a0ca3"></span>Aeolian</span>
+    <span><span class="dot" style="background:#3a4a36"></span>Locrian</span>
+  </div>
+</footer>
+
+</body>
+</html>
