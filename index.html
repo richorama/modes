@@ -27,11 +27,10 @@
     font-weight:800; letter-spacing:0;
   }
   .hero p{margin:0 auto; max-width:680px; color:var(--muted); font-size:clamp(14px,2vw,18px)}
-  .hero .keys{font-size:26px; letter-spacing:2px; margin-top:10px; opacity:.9}
 
   .tonic-control{margin:18px auto 0; display:flex; flex-direction:column; align-items:center; gap:10px}
-  .control-label{font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted)}
-  .tonic-buttons{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; max-width:740px}
+  .control-label{font-size:13px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--ink)}
+  .tonic-buttons{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; max-width:740px; padding:12px 16px; border-radius:14px; background:rgba(255,255,255,.08); border:1.5px solid rgba(255,255,255,.2)}
   .tonic-option{
     min-width:50px; min-height:42px; border:1.5px solid rgba(255,255,255,.38);
     border-radius:8px; padding:8px 11px; background:rgba(255,255,255,.12);
@@ -51,10 +50,11 @@
     display:flex; flex-direction:column;
     border:3px solid rgba(255,255,255,.6);
   }
-  .band{padding:18px 20px 14px; color:#fff; position:relative}
-  .band .emoji{font-size:54px; line-height:1; filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
-  .band h2{margin:8px 0 2px; font-size:26px; font-weight:800}
-  .band .charname{font-size:14px; font-weight:700; opacity:.95; text-transform:uppercase; letter-spacing:1px}
+  .band{padding:14px 20px 12px; color:#fff; position:relative; display:flex; align-items:center; justify-content:space-between}
+  .band .band-text{display:flex; flex-direction:column}
+  .band .emoji{font-size:46px; line-height:1; filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+  .band h2{margin:2px 0 0; font-size:24px; font-weight:800}
+  .band .charname{font-size:13px; font-weight:700; opacity:.95; text-transform:uppercase; letter-spacing:1px}
   .body{padding:16px 20px 20px; display:flex; flex-direction:column; gap:14px}
   .mood{font-style:italic; font-size:15px; color:#3a3350; margin:0}
   .formula{font-size:13px; font-weight:700; color:#6b5e8c}
@@ -99,9 +99,8 @@
 <header class="hero">
   <h1>The 7 Musical Modes</h1>
   <p>Seven scales, seven personalities. Start with every mode on C, then move the tonic and watch each character keep its shape in a new key.</p>
-  <div class="keys">C · D · E · F · G · A · B</div>
-  <div class="tonic-control" aria-label="Choose home note">
-    <div class="control-label" id="tonic-label">Home note</div>
+  <div class="tonic-control" aria-label="Choose tonic">
+    <div class="control-label" id="tonic-label">▼ Pick a tonic note</div>
     <div class="tonic-buttons" role="group" aria-labelledby="tonic-label"></div>
   </div>
 </header>
@@ -111,9 +110,11 @@
   <!-- IONIAN -->
   <section class="card ionian">
     <div class="band">
+      <div class="band-text">
+        <div class="charname">The Major Scale</div>
+        <h2>Ionian</h2>
+      </div>
       <div class="emoji">☀️</div>
-      <div class="charname">Sunny the Optimist</div>
-      <h2>Ionian</h2>
     </div>
     <div class="body">
       <p class="mood">“Everything’s going to be wonderful!” — bright, cheerful and totally at home. This is plain old <b>major</b>.</p>
@@ -136,9 +137,11 @@
   <!-- DORIAN -->
   <section class="card dorian">
     <div class="band">
+      <div class="band-text">
+        <div class="charname">Minor with a Bright 6th</div>
+        <h2>Dorian</h2>
+      </div>
       <div class="emoji">😎</div>
-      <div class="charname">The Cool Cat</div>
-      <h2>Dorian</h2>
     </div>
     <div class="body">
       <p class="mood">Minor, but make it smooth. Thoughtful and hopeful — sad with a little wink. That raised 6th keeps it from getting gloomy.</p>
@@ -161,9 +164,11 @@
   <!-- PHRYGIAN -->
   <section class="card phrygian">
     <div class="band">
+      <div class="band-text">
+        <div class="charname">Minor with a Flat 2nd</div>
+        <h2>Phrygian</h2>
+      </div>
       <div class="emoji">💃</div>
-      <div class="charname">La Llama Flamenca</div>
-      <h2>Phrygian</h2>
     </div>
     <div class="body">
       <p class="mood">Fiery, dramatic and a touch dangerous. That flat 2nd gives it a dark, Spanish, edge-of-your-seat tension.</p>
@@ -186,9 +191,11 @@
   <!-- LYDIAN -->
   <section class="card lydian">
     <div class="band">
+      <div class="band-text">
+        <div class="charname">Major with a Sharp 4th</div>
+        <h2>Lydian</h2>
+      </div>
       <div class="emoji">🌙</div>
-      <div class="charname">Stardust the Dreamer</div>
-      <h2>Lydian</h2>
     </div>
     <div class="body">
       <p class="mood">Floating, magical and wide-eyed with wonder. The raised 4th makes everything shimmer — pure fairy-tale and starlight.</p>
@@ -211,9 +218,11 @@
   <!-- MIXOLYDIAN -->
   <section class="card mixolydian">
     <div class="band">
+      <div class="band-text">
+        <div class="charname">Major with a Flat 7th</div>
+        <h2>Mixolydian</h2>
+      </div>
       <div class="emoji">🤠</div>
-      <div class="charname">Rusty the Rocker</div>
-      <h2>Mixolydian</h2>
     </div>
     <div class="body">
       <p class="mood">Major with its boots off and a beer in hand. Bluesy, swaggering and fun — that flat 7th is the rock-and-roll secret sauce.</p>
@@ -236,9 +245,11 @@
   <!-- AEOLIAN -->
   <section class="card aeolian">
     <div class="band">
+      <div class="band-text">
+        <div class="charname">The Natural Minor Scale</div>
+        <h2>Aeolian</h2>
+      </div>
       <div class="emoji">🌧️</div>
-      <div class="charname">Bluesy Moon the Poet</div>
-      <h2>Aeolian</h2>
     </div>
     <div class="body">
       <p class="mood">Wistful, moody and writing in a journal by the window. This is the classic <b>natural minor</b> — the sound of heartfelt sadness.</p>
@@ -261,9 +272,11 @@
   <!-- LOCRIAN -->
   <section class="card locrian">
     <div class="band">
+      <div class="band-text">
+        <div class="charname">Flat 2nd & Flat 5th</div>
+        <h2>Locrian</h2>
+      </div>
       <div class="emoji">👽</div>
-      <div class="charname">Wobble the Glitch</div>
-      <h2>Locrian</h2>
     </div>
     <div class="body">
       <p class="mood">The misfit who never quite settles. With both a flat 2nd <em>and</em> a flat 5th, its “home” chord is unstable — restless, eerie and rarely seen in the wild.</p>
@@ -286,7 +299,7 @@
 </main>
 
 <footer>
-  <div>Same home note, seven totally different interval recipes. The <b>white circle</b> marks the chosen home note in every mode.</div>
+  <div>Same tonic, seven totally different interval recipes.</div>
   <div class="leg">
     <span><span class="dot" style="background:#fb8500"></span>Ionian</span>
     <span><span class="dot" style="background:#0a7e8c"></span>Dorian</span>
@@ -342,7 +355,6 @@
   const naturalSemitones = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
   const noteLetters = ["C","D","E","F","G","A","B"];
   const tonicButtons = document.querySelector(".tonic-buttons");
-  const keyStrip = document.querySelector(".keys");
 
   function getDegreeLetter(tonicLetter, degreeIndex){
     const tonicLetterIndex = noteLetters.indexOf(tonicLetter);
@@ -396,7 +408,6 @@
 
   function renderAllScales(tonic){
     Object.keys(modeIntervals).forEach((modeName) => renderScale(modeName, tonic));
-    keyStrip.textContent = getScaleNotes("ionian", tonic).join(" · ");
 
     document.querySelectorAll(".tonic-option").forEach((button) => {
       const isActive = button.dataset.tonic === tonic.label;
